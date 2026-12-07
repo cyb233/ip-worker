@@ -2,17 +2,17 @@
   <div style="display: flex; justify-content: space-around;">
     <select style="width: 50%;" sync:value="format">
       <template is="replace-temp">
-        <x-fill :value="formatList">
+        <o-fill :value="formatList">
           <option attr:value="$data">{{$data}}</option>
-        </x-fill>
+        </o-fill>
       </template>
     </select>
     <input style="width: 50%;" type="text" placeholder="callback" sync:value="callbackName" attr:disabled="format !== 'jsonp'"></input>
   </div>
   <div style="display: flex; justify-content: space-around;">
-    <x-fill :value="params">
+    <o-fill :value="params">
       <span :text="$data" attr:style="'width: ' + (100 / $host.params.length) + '%';"></span>
-    </x-fill>
+    </o-fill>
   </div>
   <div>Your IP is <span :text="ip"></span></div>
   <div>RAW Response:</div>
@@ -28,7 +28,7 @@
         ],
         format: 'json',
         callbackName: 'callbackName',
-        params: '',
+        params: [],
         ipInfo: '加载中...',
         ip: '',
       },

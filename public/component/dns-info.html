@@ -24,7 +24,7 @@
       </button>
     </div>
     <div>查询结果：</div>
-    <pre :text="result" attr:class="result ? '' : 'hidden'"></pre>
+    <pre :text="result" class:hidden="!result"></pre>
   </div>
 
   <script>

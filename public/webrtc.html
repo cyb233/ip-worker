@@ -7,8 +7,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noimageindex">
-  <script src="https://cdn.jsdelivr.net/gh/kirakiray/ofa.js/dist/ofa.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/gh/kirakiray/ofa.js/libs/scsr/dist/scsr.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/ofajs/ofa.js@5/dist/ofa.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/ofajs/ofa.js@5/packages/scsr/dist/scsr.min.js"></script>
   <script src="./js/public.js"></script>
   <link rel="stylesheet" href="./css/public.css" />
 </head>
@@ -27,7 +27,7 @@
         <h2>IP 获取演示</h2>
         <section>
           <h2>WebRTC 获取 IP</h2>
-          <x-if :value="stunResults.length">
+          <o-if :value="stunResults.length">
             <table style="border: 1px;" cellspacing="0" cellpadding="4">
               <thead>
                 <tr>
@@ -38,26 +38,26 @@
               </thead>
               <tbody>
                 <template is="replace-temp">
-                  <x-fill :value="stunResults" name="stunResultRow"></x-fill>
+                  <o-fill :value="stunResults" name="stunResultRow"></o-fill>
                 </template>
               </tbody>
             </table>
-          </x-if>
-          <x-else>
-            <x-fill :value="errorReason">
+          </o-if>
+          <o-else>
+            <o-fill :value="errorReason">
               <p style="color: red;" :text="$data"></p>
-            </x-fill>
-          </x-else>
+            </o-fill>
+          </o-else>
         </section>
         <section>
           <h2>NAT 类型说明</h2>
           <ul>
-            <x-fill :value="natTypes">
+            <o-fill :value="natTypes" fill-key="type">
               <li>
                 <strong><a attr:href="$data.src" target="_blank">{{$data.name}}</a></strong>：
                 {{$data.desc}}
               </li>
-            </x-fill>
+            </o-fill>
             <li>
               <strong>未知 NAT 类型</strong>：
               无法确定 NAT 类型。
@@ -83,7 +83,7 @@
 
       <template name="stunResultRow">
         <tr>
-          <td attr:title="$data.urls" class:hidden="$index > 0 && $host.stunResults[$index - 1].provider === $data.provider" attr:rowspan="$host.stunResults.filter(r => r.provider === $data.provider).length">{{$data.provider}}</td>
+          <td attr:title="$data.urls" class:hidden="$index > 0 && $host.stunResults[$index - 1]?.provider === $data.provider" attr:rowspan="$host.stunResults.filter(r => r.provider === $data.provider).length">{{$data.provider}}</td>
           <td>{{$data.ip}}</td>
           <td>{{$data.natType}}</td>
         </tr>
